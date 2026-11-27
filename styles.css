@@ -1,0 +1,266 @@
+.cr-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.cr-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cr-title {
+  margin: 0;
+}
+
+.cr-muted {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.cr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cr-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.cr-tab {
+  padding: 4px 10px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.cr-tab.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.cr-search {
+  min-width: 220px;
+}
+
+.cr-queue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.cr-card {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 12px;
+  background: var(--background-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-card-title {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cr-card-title:hover {
+  color: var(--text-accent);
+}
+
+.cr-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cr-badge {
+  font-size: var(--font-ui-smaller);
+  padding: 2px 6px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+}
+
+.cr-progress-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.cr-progress-fill {
+  height: 100%;
+  background: var(--interactive-accent);
+}
+
+.cr-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.cr-reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.cr-toolbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cr-reader-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .cr-reader-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cr-article-scroll {
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+.cr-article-body {
+  margin: 0 auto;
+  line-height: 1.7;
+  padding-bottom: 80px;
+}
+
+.cr-font-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.cr-font-sans {
+  font-family: var(--font-text);
+}
+
+.cr-font-mono {
+  font-family: var(--font-monospace);
+}
+
+.cr-article-heading {
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.cr-margin-sidebar {
+  border-left: 1px solid var(--background-modifier-border);
+  padding-left: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cr-sidebar-title {
+  margin: 0 0 4px 0;
+  font-size: var(--font-ui-medium);
+}
+
+.cr-highlight-card {
+  border: 1px solid var(--background-modifier-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-s);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--background-secondary);
+}
+
+.cr-cat-quote {
+  border-left-color: #eab308;
+}
+
+.cr-cat-insight {
+  border-left-color: #3b82f6;
+}
+
+.cr-cat-action {
+  border-left-color: #22c55e;
+}
+
+.cr-cat-question {
+  border-left-color: #ef4444;
+}
+
+.cr-highlight-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cr-highlight-badge {
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+}
+
+.cr-highlight-quote {
+  font-size: var(--font-ui-small);
+  font-style: italic;
+}
+
+.cr-margin-note-input {
+  width: 100%;
+  min-height: 48px;
+  resize: vertical;
+  font-size: var(--font-ui-small);
+}
+
+.cr-selection-popover {
+  position: fixed;
+  z-index: 100;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cr-selection-popover.is-hidden {
+  display: none;
+}
+
+.cr-popover-cats {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.cr-cat-btn {
+  font-size: var(--font-ui-smaller);
+  padding: 3px 8px;
+}
+
+.cr-icon-btn {
+  padding: 0 6px;
+  background: transparent;
+  cursor: pointer;
+}

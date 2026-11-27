@@ -1,0 +1,28 @@
+{
+  "name": "obsidian-clip-reader",
+  "version": "1.0.0",
+  "description": "Read-it-later reader for Web Clipper articles with reading queue, progress tracking, color highlights, and margin notes.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "node tests/run.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "reader",
+    "web-clipper",
+    "highlights",
+    "read-it-later",
+    "annotations"
+  ],
+  "author": "David (chi-li-peppers)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "latest",
+    "typescript": "^5.8.0"
+  }
+}
