@@ -128,6 +128,10 @@ export class ClipReaderView extends ItemView {
   }
 
   async render(): Promise<void> {
+    if (this.scrollTimer !== null) {
+      window.clearTimeout(this.scrollTimer);
+      this.scrollTimer = null;
+    }
     const container = this.contentEl;
     container.empty();
     container.addClass("cr-root");

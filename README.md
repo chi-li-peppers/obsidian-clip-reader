@@ -2,6 +2,10 @@
 
 A Read-it-Later reader and margin-note workspace for **Obsidian Web Clipper** articles.
 
+![ClipReader Reader Mode](docs/clipreader-reader.png)
+
+![ClipReader Reading Queue](docs/clipreader-queue.png)
+
 ## Features
 
 - **Reading Queue (`Inbox` / `Reading` / `Archived`)**: Automatically collects clipped notes from your `Clippings/` folder or any note with a `status` property.

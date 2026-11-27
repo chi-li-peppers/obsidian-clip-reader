@@ -13,7 +13,7 @@ export class ClipReaderSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "ClipReader Settings" });
+    new Setting(containerEl).setName("ClipReader").setHeading();
 
     new Setting(containerEl)
       .setName("Clippings folder")
