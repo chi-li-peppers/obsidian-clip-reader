@@ -1,7 +1,7 @@
 {
   "id": "clip-reader",
   "name": "ClipReader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.9.0",
   "description": "Read-it-later reader for Web Clipper articles with reading queue, progress tracking, color highlights, and margin notes.",
   "author": "David",

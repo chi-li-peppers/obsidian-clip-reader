@@ -17,14 +17,14 @@ export default class ClipReaderPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-clip-reader-queue",
+      id: "open-reading-queue",
       name: "Open reading queue",
       callback: () => void this.activateView(),
     });
 
     this.addCommand({
-      id: "open-current-note-in-clip-reader",
-      name: "Open current note in ClipReader",
+      id: "open-current-note-in-reader",
+      name: "Open current note in reader",
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file) return false;
@@ -57,10 +57,10 @@ export default class ClipReaderPlugin extends Plugin {
           if (!file) return false;
           if (!checking) {
             void this.app.fileManager
-              .processFrontMatter(file, (fm) => {
+              .processFrontMatter(file, (fm: Record<string, unknown>) => {
                 fm[this.settings.statusProperty] = status;
               })
-              .then(() => new Notice(`ClipReader status set to "${status}"`));
+              .then(() => new Notice(`Reading status set to "${status}"`));
           }
           return true;
         },
@@ -79,7 +79,7 @@ export default class ClipReaderPlugin extends Plugin {
       leaf = workspace.getLeaf("tab");
       await leaf.setViewState({ type: VIEW_TYPE_CLIP_READER, active: true });
     }
-    workspace.revealLeaf(leaf);
+    void workspace.revealLeaf(leaf);
     return leaf.view as ClipReaderView;
   }
 
@@ -101,7 +101,8 @@ export default class ClipReaderPlugin extends Plugin {
   }
 
   async loadSettings(): Promise<void> {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const data = (await this.loadData()) as Partial<ClipReaderSettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, data);
   }
 
   async saveSettings(): Promise<void> {

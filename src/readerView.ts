@@ -58,7 +58,7 @@ export class ClipReaderView extends ItemView {
   }
 
   async onOpen(): Promise<void> {
-    this.render();
+    void this.render();
   }
 
   async onClose(): Promise<void> {
@@ -217,7 +217,7 @@ export class ClipReaderView extends ItemView {
     for (const item of filtered) {
       const card = listEl.createDiv({ cls: "cr-card" });
       const top = card.createDiv({ cls: "cr-card-top" });
-      const titleEl = top.createEl("div", { text: item.title, cls: "cr-card-title" });
+      const titleEl = top.createDiv({ text: item.title, cls: "cr-card-title" });
       titleEl.addEventListener("click", () => {
         const file = this.app.vault.getAbstractFileByPath(item.filePath);
         if (file instanceof TFile) {
@@ -263,12 +263,14 @@ export class ClipReaderView extends ItemView {
             ? "Archive"
             : "Move to Inbox";
       const moveBtn = actions.createEl("button", { text: statusLabel });
-      moveBtn.addEventListener("click", async () => {
-        const file = this.app.vault.getAbstractFileByPath(item.filePath);
-        if (file instanceof TFile) {
-          await this.setFileStatus(file, nextStatus);
-          void this.render();
-        }
+      moveBtn.addEventListener("click", () => {
+        void (async () => {
+          const file = this.app.vault.getAbstractFileByPath(item.filePath);
+          if (file instanceof TFile) {
+            await this.setFileStatus(file, nextStatus);
+            void this.render();
+          }
+        })();
       });
     }
   }
@@ -305,17 +307,19 @@ export class ClipReaderView extends ItemView {
       const opt = statusSelect.createEl("option", { value: s, text: s });
       if (s === status) opt.selected = true;
     }
-    statusSelect.addEventListener("change", async () => {
-      await this.setFileStatus(file, statusSelect.value as ReadingStatus);
-      new Notice(`Status updated to ${statusSelect.value}`);
+    statusSelect.addEventListener("change", () => {
+      void (async () => {
+        await this.setFileStatus(file, statusSelect.value as ReadingStatus);
+        new Notice(`Status updated to ${statusSelect.value}`);
+      })();
     });
 
     const summaryBtn = rightControls.createEl("button", {
       text: "Compile Summary",
       cls: "mod-cta",
     });
-    summaryBtn.addEventListener("click", async () => {
-      await this.compileSummaryToFile(file);
+    summaryBtn.addEventListener("click", () => {
+      void this.compileSummaryToFile(file);
     });
 
     if (sourceUrl) {
@@ -326,8 +330,8 @@ export class ClipReaderView extends ItemView {
     }
 
     const editBtn = rightControls.createEl("button", { text: "Edit MD" });
-    editBtn.addEventListener("click", async () => {
-      await this.app.workspace.getLeaf(false).openFile(file);
+    editBtn.addEventListener("click", () => {
+      void this.app.workspace.getLeaf(false).openFile(file);
     });
 
     const layout = container.createDiv({ cls: "cr-reader-layout" });
@@ -363,26 +367,28 @@ export class ClipReaderView extends ItemView {
         text: `${meta.emoji} ${meta.label}`,
         cls: `cr-cat-btn ${meta.cssClass}`,
       });
-      btn.addEventListener("click", async () => {
-        if (!this.pendingSelection) return;
-        const current = await this.app.vault.read(file);
-        const { updated, applied } = applyHighlightToText(
-          current,
-          this.pendingSelection,
-          cat,
-          noteInput.value
-        );
-        if (!applied) {
-          new Notice("Could not match exact text in Markdown source.");
+      btn.addEventListener("click", () => {
+        void (async () => {
+          if (!this.pendingSelection) return;
+          const current = await this.app.vault.read(file);
+          const { updated, applied } = applyHighlightToText(
+            current,
+            this.pendingSelection,
+            cat,
+            noteInput.value
+          );
+          if (!applied) {
+            new Notice("Could not match exact text in Markdown source.");
+            popover.addClass("is-hidden");
+            return;
+          }
+          await this.app.vault.modify(file, updated);
+          this.pendingSelection = "";
+          noteInput.value = "";
           popover.addClass("is-hidden");
-          return;
-        }
-        await this.app.vault.modify(file, updated);
-        this.pendingSelection = "";
-        noteInput.value = "";
-        popover.addClass("is-hidden");
-        new Notice(`Highlighted as ${meta.label}`);
-        await this.render();
+          new Notice(`Highlighted as ${meta.label}`);
+          await this.render();
+        })();
       });
     }
 
@@ -417,13 +423,21 @@ export class ClipReaderView extends ItemView {
       if (this.scrollTimer !== null) {
         window.clearTimeout(this.scrollTimer);
       }
-      this.scrollTimer = window.setTimeout(async () => {
-        const maxScroll = scrollWrap.scrollHeight - scrollWrap.clientHeight;
-        if (maxScroll <= 0) return;
-        const pct = Math.min(100, Math.max(0, Math.round((scrollWrap.scrollTop / maxScroll) * 100)));
-        await this.app.fileManager.processFrontMatter(file, (frontmatter) => {
-          frontmatter[this.plugin.settings.progressProperty] = pct;
-        });
+      this.scrollTimer = window.setTimeout(() => {
+        void (async () => {
+          const maxScroll = scrollWrap.scrollHeight - scrollWrap.clientHeight;
+          if (maxScroll <= 0) return;
+          const pct = Math.min(
+            100,
+            Math.max(0, Math.round((scrollWrap.scrollTop / maxScroll) * 100))
+          );
+          await this.app.fileManager.processFrontMatter(
+            file,
+            (frontmatter: Record<string, unknown>) => {
+              frontmatter[this.plugin.settings.progressProperty] = pct;
+            }
+          );
+        })();
       }, 450);
     });
 
@@ -458,11 +472,13 @@ export class ClipReaderView extends ItemView {
 
     const delBtn = head.createEl("button", { text: "×", cls: "cr-icon-btn" });
     delBtn.title = "Remove highlight";
-    delBtn.addEventListener("click", async () => {
-      const current = await this.app.vault.read(file);
-      const next = removeHighlight(current, h.index);
-      await this.app.vault.modify(file, next);
-      await this.render();
+    delBtn.addEventListener("click", () => {
+      void (async () => {
+        const current = await this.app.vault.read(file);
+        const next = removeHighlight(current, h.index);
+        await this.app.vault.modify(file, next);
+        await this.render();
+      })();
     });
 
     card.createDiv({ text: h.text, cls: "cr-highlight-quote" });
@@ -472,18 +488,23 @@ export class ClipReaderView extends ItemView {
       cls: "cr-margin-note-input",
     });
     noteArea.value = h.note;
-    noteArea.addEventListener("change", async () => {
-      const current = await this.app.vault.read(file);
-      const next = updateHighlightNote(current, h.index, h.category, noteArea.value);
-      await this.app.vault.modify(file, next);
-      new Notice("Margin note saved");
+    noteArea.addEventListener("change", () => {
+      void (async () => {
+        const current = await this.app.vault.read(file);
+        const next = updateHighlightNote(current, h.index, h.category, noteArea.value);
+        await this.app.vault.modify(file, next);
+        new Notice("Margin note saved");
+      })();
     });
   }
 
   async setFileStatus(file: TFile, status: ReadingStatus): Promise<void> {
-    await this.app.fileManager.processFrontMatter(file, (fm) => {
-      fm[this.plugin.settings.statusProperty] = status;
-    });
+    await this.app.fileManager.processFrontMatter(
+      file,
+      (fm: Record<string, unknown>) => {
+        fm[this.plugin.settings.statusProperty] = status;
+      }
+    );
   }
 
   async compileSummaryToFile(file: TFile): Promise<void> {
